@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="converter-card">
+
+            <div class="header">
+                <div class="logo">💱</div>
+                <h1>Currency Converter</h1>
+                <p>Convert currencies quickly and easily.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Enter Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount" min="0" step="any" value="1">
+            </div>
+
+            <div class="currency-section">
+
+                <div class="form-group">
+                    <label for="fromCurrency">From Currency</label>
+                    <select id="fromCurrency">
+                        <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                        <option value="USD">🇺🇸 USD - US Dollar</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - British Pound</option>
+                        <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                        <option value="AED">🇦🇪 AED - UAE Dirham</option>
+                        <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                        <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                        <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                    </select>
+                </div>
+
+                <button id="swapBtn" class="swap-btn" title="Swap currencies">
+                    ⇅
+                </button>
+
+                <div class="form-group">
+                    <label for="toCurrency">To Currency</label>
+                    <select id="toCurrency">
+                        <option value="USD">🇺🇸 USD - US Dollar</option>
+                        <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - British Pound</option>
+                        <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                        <option value="AED">🇦🇪 AED - UAE Dirham</option>
+                        <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                        <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                        <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button id="convertBtn" class="convert-btn">Convert Now</button>
+                <button id="resetBtn" class="reset-btn">Reset</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                Fetching exchange rate...
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div class="result-box">
+                <p class="result-label">Converted Amount</p>
+                <h2 id="result">0.00</h2>
+                <p id="exchangeRate">1 INR = -- USD</p>
+            </div>
+
+            <p id="updatedTime" class="updated-time">
+                Exchange rates will appear here.
+            </p>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Conversion History</h3>
+                    <button id="clearHistoryBtn">Clear History</button>
+                </div>
+
+                <ul id="historyList">
+                    <li class="empty-history">No conversions yet.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Currency Converter | Powered by Live Exchange Rates</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
